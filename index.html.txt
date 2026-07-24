@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc mừng sinh nhật Bố Yêu 💚</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --pastel-green: #e8f5e9;
+            --dark-green: #2e7d32;
+            --white: #ffffff;
+            --text-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--pastel-green);
+            color: var(--text-color);
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Hiệu ứng lá rơi */
+        .leaf {
+            position: fixed;
+            top: -10%;
+            z-index: 9999;
+            user-select: none;
+            cursor: default;
+            animation: fall linear infinite;
+            font-size: 20px;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Màn hình khởi đầu - Phong bì */
+        #start-screen {
+            z-index: 100;
+            transition: opacity 1s ease;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 200px;
+            height: 150px;
+            background: #fff;
+            margin: 20px auto;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-bottom: 100px solid #f9f9f9;
+            z-index: 2;
+        }
+
+        .envelope-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 100px solid #e0e0e0;
+        }
+
+        .btn-open {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-open:active {
+            transform: scale(0.95);
+        }
+
+        /* Phần nội dung chính */
+        #content-section {
+            display: none;
+            width: 90%;
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            color: var(--dark-green);
+            margin-bottom: 15px;
+            font-weight: 600;
+            opacity: 0;
+            display: none;
+        }
+
+        .letter-content {
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1rem;
+            color: #444;
+            display: none;
+            white-space: pre-line;
+        }
+
+        .letter-content b {
+            color: var(--dark-green);
+        }
+
+        /* Pháo hoa Canvas */
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        /* Bánh kem */
+        .cake-container {
+            display: none;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .cake {
+            width: 120px;
+            height: 100px;
+            margin: 0 auto;
+        }
+
+        .tier {
+            background: #fff;
+            border: 4px solid var(--pastel-green);
+            border-radius: 10px;
+            margin: -5px auto 0;
+        }
+        .tier1 { width: 100px; height: 30px; background: #c8e6c9; }
+        .tier2 { width: 80px; height: 25px; background: #a5d6a7; }
+        .tier3 { width: 60px; height: 20px; background: #81c784; }
+
+        /* Bong bóng */
+        .balloon {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: var(--primary-green);
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: float 4s ease-in infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); }
+            100% { transform: translateY(-100vh); }
+        }
+
+        .music-btn {
+            display: none;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: #fff;
+            border: 2px solid var(--primary-green);
+            color: var(--dark-green);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Ẩn scrollbar */
+        #content-section::-webkit-scrollbar { width: 0; background: transparent; }
+
+        .highlight {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--dark-green);
+            display: block;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <!-- Màn hình 1 -->
+    <div id="start-screen">
+        <h2 style="color: var(--dark-green); margin-bottom: 20px;">💚 Có một lá thư dành cho Bố Yêu</h2>
+        <div class="envelope-wrapper" onclick="openLetter()"></div>
+        <button class="btn-open" onclick="openLetter()">📩 MỞ THƯ</button>
+    </div>
+
+    <!-- Màn hình 2: Nội dung -->
+    <div id="content-section">
+        <div id="intro-1" class="intro-text">💚 Gửi Bố Yêu...</div>
+        <div id="intro-2" class="intro-text">Có những điều con ít khi nói thành lời...</div>
+        <div id="intro-3" class="intro-text">Nhưng hôm nay, con muốn dành món quà nhỏ này cho bố.</div>
+        
+        <div id="letter" class="letter-content"></div>
+
+        <div id="outro-1" class="intro-text" style="margin-top:20px">💚 Gia đình mình sẽ luôn ở bên bố.</div>
+        <div id="outro-2" class="highlight" style="display:none">🎂 Chúc mừng sinh nhật Bố Yêu!</div>
+
+        <div class="cake-container" id="cake">
+            <div class="tier tier3"></div>
+            <div class="tier tier2"></div>
+            <div class="tier tier1"></div>
+            <div style="font-size: 25px; margin-top: 5px;">🎂</div>
+        </div>
+
+        <a href="https://www.youtube.com/results?search_query=ba+và+con+gái+thùy+chi" target="_blank" class="music-btn" id="musicBtn">🎵 Bật nhạc: Ba và Con Gái</a>
+    </div>
+
+    <script>
+        // Hiệu ứng lá rơi
+        function createLeaf() {
+            const leaves = ['🍃', '🌿', '🌱', '🍀'];
+            const leaf = document.createElement('div');
+            leaf.className = 'leaf';
+            leaf.innerText = leaves[Math.floor(Math.random() * leaves.length)];
+            leaf.style.left = Math.random() * 100 + 'vw';
+            leaf.style.animationDuration = Math.random() * 3 + 2 + 's';
+            leaf.style.opacity = Math.random();
+            document.body.appendChild(leaf);
+            setTimeout(() => leaf.remove(), 5000);
+        }
+        setInterval(createLeaf, 300);
+
+        const fullLetter = `**💚 Gửi Bố Yêu 💚**
+
+Hôm nay là một ngày thật đặc biệt, là sinh nhật của người đàn ông tuyệt vời nhất trong gia đình mình.
+
+Con cảm ơn bố vì đã luôn là chỗ dựa vững chắc của cả gia đình. Dù có những lúc mệt mỏi hay áp lực, bố vẫn luôn cố gắng để gia đình mình có một cuộc sống đủ đầy và bình yên.
+
+Con luôn biết và trân trọng tất cả những điều bố đã làm cho gia đình, cho mẹ và cho con. Những hy sinh và sự cố gắng của bố là điều mà con sẽ luôn ghi nhớ.
+
+Bước sang tuổi **45**, con chỉ mong bố luôn thật mạnh khỏe, vui vẻ, công việc thuận lợi và mỗi ngày đều có thật nhiều tiếng cười. Mong bố sẽ luôn giữ gìn sức khỏe để còn đồng hành cùng gia đình mình trên thật nhiều chặng đường phía trước.
+
+Con cũng mong gia đình mình sẽ mãi luôn yêu thương, đùm bọc và ở bên nhau như bây giờ. Chỉ cần cả nhà luôn khỏe mạnh và hạnh phúc thì với con, đó đã là điều quý giá nhất.
+
+Cảm ơn bố vì tất cả những hy sinh, những vất vả và tình yêu thương mà bố đã âm thầm dành cho gia đình mình suốt những năm qua.
+
+**Chúc mừng sinh nhật bố! 🎂💚**
+
+Mong tuổi mới sẽ mang đến cho bố thật nhiều sức khỏe, bình an, niềm vui và thật nhiều hạnh phúc.
+
+**Cảm ơn bố vì đã luôn là mái nhà bình yên nhất của gia đình mình.**
+
+**Con yêu bố rất nhiều. 💚**`;
+
+        function openLetter() {
+            document.getElementById('start-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('start-screen').style.display = 'none';
+                document.getElementById('content-section').style.display = 'block';
+                startSequence();
+            }, 1000);
+        }
+
+        async function startSequence() {
+            const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+            const i1 = document.getElementById('intro-1');
+            const i2 = document.getElementById('intro-2');
+            const i3 = document.getElementById('intro-3');
+
+            i1.style.display = 'block'; i1.style.opacity = '1';
+            await wait(2000);
+            i1.style.display = 'none';
+            
+            i2.style.display = 'block'; i2.style.opacity = '1';
+            await wait(2000);
+            i2.style.display = 'none';
+
+            i3.style.display = 'block'; i3.style.opacity = '1';
+            await wait(2000);
+            i3.style.display = 'none';
+
+            // Hiệu ứng gõ chữ
+            const letterDiv = document.getElementById('letter');
+            letterDiv.style.display = 'block';
+            let formattedText = fullLetter.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+            
+            let i = 0;
+            function typeWriter() {
+                if (i < formattedText.length) {
+                    // Xử lý để không ngắt quãng giữa các thẻ HTML
+                    if (formattedText.charAt(i) === '<') {
+                        let endTag = formattedText.indexOf('>', i);
+                        letterDiv.innerHTML += formattedText.substring(i, endTag + 1);
+                        i = endTag + 1;
+                    } else {
+                        letterDiv.innerHTML += formattedText.charAt(i);
+                        i++;
+                    }
+                    letterDiv.scrollTop = letterDiv.scrollHeight;
+                    setTimeout(typeWriter, 30);
+                } else {
+                    finishLetter();
+                }
+            }
+            typeWriter();
+        }
+
+        async function finishLetter() {
+            const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+            await wait(2000);
+            
+            const o1 = document.getElementById('outro-1');
+            o1.style.display = 'block'; o1.style.opacity = '1';
+            
+            await wait(1500);
+            document.getElementById('outro-2').style.display = 'block';
+            
+            // Show Cake, Fireworks, Balloons
+            document.getElementById('cake').style.display = 'block';
+            document.getElementById('musicBtn').style.display = 'inline-block';
+            startFireworks();
+            createBalloons();
+        }
+
+        // Fireworks Logic
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        function startFireworks() {
+            let particles = [];
+            function Particle(x, y, color) {
+                this.x = x; this.y = y; this.color = color;
+                this.velocity = { x: (Math.random() - 0.5) * 5, y: (Math.random() - 0.5) * 5 };
+                this.alpha = 1;
+                this.draw = function() {
+                    ctx.save();
+                    ctx.globalAlpha = this.alpha;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+                this.update = function() {
+                    this.x += this.velocity.x;
+                    this.y += this.velocity.y;
+                    this.alpha -= 0.01;
+                }
+            }
+
+            function animate() {
+                ctx.fillStyle = 'rgba(232, 245, 233, 0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                if (Math.random() < 0.05) {
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height / 2;
+                    const color = `hsl(${Math.random() * 360}, 50%, 50%)`;
+                    for (let i = 0; i < 30; i++) particles.push(new Particle(x, y, color));
+                }
+                particles.forEach((p, i) => {
+                    if (p.alpha <= 0) particles.splice(i, 1);
+                    else { p.update(); p.draw(); }
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        function createBalloons() {
+            for(let i=0; i<15; i++) {
+                setTimeout(() => {
+                    const b = document.createElement('div');
+                    b.className = 'balloon';
+                    b.style.left = Math.random() * 90 + 'vw';
+                    b.style.backgroundColor = ['#81c784', '#a5d6a7', '#66bb6a'][Math.floor(Math.random()*3)];
+                    document.body.appendChild(b);
+                    setTimeout(() => b.remove(), 4000);
+                }, i * 300);
+            }
+        }
+    </script>
+</body>
+</html>
